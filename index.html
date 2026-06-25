@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>出生人口 &amp; 高考人数</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <h1>出生人口 · 高考人数</h1>
+    <p class="subtitle">下轴出生年份 · 上轴对应高考年份 · 实线实际 / 虚线预测 · 预测截至 2043（2025 出生 + 18）</p>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-legend">
+      <span class="legend-item"><span class="legend-dot dot-blue"></span>出生人口</span>
+      <span class="legend-item"><span class="legend-dot dot-red"></span>高考人数（实际）</span>
+      <span class="legend-item"><span class="legend-dot dot-red-dash"></span>高考人数（预测）</span>
+    </div>
+    <div class="chart-box" id="main-chart"></div>
+  </div>
+
+  <div class="info-row">
+    <div class="info-box">
+      <h3>数据来源</h3>
+      <ul>
+        <li>出生人口 1980–2025：国家统计局（NBS）历年统计公报。2025 年 792 万来自 2026.1.19 国新办发布会。</li>
+        <li>高考报名 1980–2026：教育部（MOE）历年高考工作公告。2026 年 1,290 万来自教育部 2026.6.3 发布。</li>
+        <li>出生人口仅使用实际数据，不做预测。</li>
+      </ul>
+    </div>
+    <div class="info-box">
+      <h3>预测方法</h3>
+      <p>高考<sub>Y</sub> = 出生<sub>Y−18</sub> × 参与系数 &emsp;（Y ∈ [2027, 2043]）</p>
+      <p>参与系数近 5 年均值 ~80.7%，阶梯至 86%：2027–28→83%，2029–30→84%，2031–33→85%，2034+→86%。</p>
+      <p>预测仅到 2043 年，因为 2025 是最新实际出生数据（2025 + 18 = 2043）。</p>
+      <p class="note">假设统计口径不变。2040 年后仅为趋势参考。</p>
+    </div>
+  </div>
+
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/chart.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
